@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elvira Roza – Sarjana Hukum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --primary: #1a3a2a;
+      --accent: #e8a020;
+      --accent2: #c8841a;
+      --light-bg: #f8f5ef;
+      --white: #ffffff;
+      --text: #1a1a1a;
+      --text-muted: #5a5a5a;
+      --green-light: #e8f2ec;
+      --card-bg: #ffffff;
+      --border: #e0d8c8;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--light-bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--primary);
+    }
+    .nav-logo span {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 1rem; font-weight: 700;
+    }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted);
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta {
+      background: var(--primary);
+      color: white; border: none; border-radius: 50px;
+      padding: 10px 24px; font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; transition: background 0.2s, transform 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      padding: 68px 5% 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #e8f2ec 0%, transparent 70%);
+      z-index: 0;
+    }
+    #hero::after {
+      content: '';
+      position: absolute; bottom: -60px; left: 10%;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef3e0 0%, transparent 70%);
+      z-index: 0;
+    }
+    .hero-text { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-light);
+      border: 1px solid #b8dac5;
+      border-radius: 50px; padding: 6px 16px;
+      font-size: 0.8rem; color: var(--primary); font-weight: 500;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    .hero-badge::before {
+      content: ''; width: 8px; height: 8px; border-radius: 50%;
+      background: #28a745; display: block;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+    .hero-greeting {
+      font-size: 1rem; color: var(--text-muted); margin-bottom: 0.5rem;
+      animation: fadeInUp 0.6s 0.1s ease both;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4vw, 3.5rem);
+      font-weight: 700; line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+      animation: fadeInUp 0.6s 0.2s ease both;
+    }
+    .hero-name em {
+      font-style: italic; color: var(--accent);
+    }
+    .hero-title {
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      font-weight: 600; color: var(--primary);
+      margin-bottom: 1.2rem;
+      animation: fadeInUp 0.6s 0.3s ease both;
+    }
+    .hero-desc {
+      font-size: 0.95rem; color: var(--text-muted);
+      line-height: 1.8; max-width: 480px;
+      margin-bottom: 2rem;
+      animation: fadeInUp 0.6s 0.4s ease both;
+    }
+    .hero-buttons {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeInUp 0.6s 0.5s ease both;
+    }
+    .btn-primary {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--primary); color: white;
+      padding: 13px 28px; border-radius: 50px;
+      font-size: 0.9rem; font-weight: 500; text-decoration: none;
+      transition: all 0.25s; border: 2px solid var(--primary);
+    }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(232,160,32,0.3); }
+    .btn-primary svg { width: 18px; height: 18px; }
+    .btn-secondary {
+      display: flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--primary);
+      padding: 13px 28px; border-radius: 50px;
+      font-size: 0.9rem; font-weight: 500; text-decoration: none;
+      border: 2px solid var(--border); transition: all 0.25s;
+    }
+    .btn-secondary:hover { border-color: var(--primary); background: var(--green-light); }
+
+    /* Tags marquee */
+    .hero-tags {
+      display: flex; gap: 0.6rem; flex-wrap: wrap;
+      margin-top: 2rem;
+      animation: fadeInUp 0.6s 0.6s ease both;
+    }
+    .hero-tag {
+      background: var(--light-bg); border: 1px solid var(--border);
+      border-radius: 50px; padding: 5px 14px; font-size: 0.78rem;
+      color: var(--text-muted); font-weight: 500;
+    }
+
+    /* Hero image side */
+    .hero-image-wrap {
+      position: relative; z-index: 1;
+      display: flex; justify-content: center; align-items: center;
+      animation: fadeInRight 0.8s 0.3s ease both;
+    }
+    .hero-img-bg {
+      width: 380px; height: 420px;
+      background: linear-gradient(145deg, var(--primary) 0%, #2d5a40 100%);
+      border-radius: 60% 40% 55% 45% / 50% 50% 50% 50%;
+      display: flex; align-items: flex-end; justify-content: center;
+      overflow: hidden; position: relative;
+    }
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .hero-float-badge {
+      position: absolute;
+      background: white;
+      border-radius: 16px;
+      padding: 10px 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      font-size: 0.78rem; font-weight: 600; color: var(--primary);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hero-float-badge.top-left { top: 10px; left: -20px; }
+    .hero-float-badge.bottom-right { bottom: 40px; right: -20px; }
+    .hero-float-badge .badge-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--accent); display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 0.8rem;
+    }
+
+    /* ─── TICKER ─── */
+    .ticker-wrap {
+      background: var(--primary);
+      padding: 14px 0;
+      overflow: hidden; position: relative;
+    }
+    .ticker-inner {
+      display: flex; gap: 0; white-space: nowrap;
+      animation: ticker 20s linear infinite;
+    }
+    .ticker-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 0 2rem; color: rgba(255,255,255,0.85);
+      font-size: 0.85rem; font-weight: 500;
+    }
+    .ticker-dot { color: var(--accent); font-size: 1.2rem; }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* ─── SECTION BASE ─── */
+    section { padding: 90px 5%; }
+    .section-eyebrow {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--accent); font-size: 0.8rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 0.8rem;
+    }
+    .section-eyebrow::before {
+      content: ''; width: 24px; height: 2px; background: var(--accent);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700; line-height: 1.2;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; color: var(--accent); }
+    .section-sub {
+      color: var(--text-muted); font-size: 0.95rem;
+      line-height: 1.7; max-width: 560px;
+    }
+
+    /* ─── KEAHLIAN ─── */
+    #keahlian {
+      background: var(--white);
+    }
+    .skills-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 2rem;
+      transition: all 0.3s;
+      cursor: default;
+    }
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 40px rgba(232,160,32,0.12);
+    }
+    .skill-icon {
+      width: 50px; height: 50px; border-radius: 14px;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem; font-size: 1.3rem;
+    }
+    .skill-card h3 {
+      font-size: 1rem; font-weight: 600; color: var(--primary);
+      margin-bottom: 0.7rem;
+    }
+    .skill-card p {
+      font-size: 0.85rem; color: var(--text-muted); line-height: 1.7;
+    }
+    .skill-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+    .skill-tag {
+      background: var(--green-light); border: 1px solid #b8dac5;
+      border-radius: 50px; padding: 3px 12px;
+      font-size: 0.75rem; color: var(--primary); font-weight: 500;
+    }
+
+    /* ─── PENGALAMAN ─── */
+    #pengalaman { background: var(--light-bg); }
+    .exp-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2rem; margin-top: 3rem;
+    }
+    .exp-card {
+      background: white; border-radius: 24px; padding: 2rem;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .exp-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .exp-card:hover { transform: translateY(-5px); box-shadow: 0 15px 50px rgba(0,0,0,0.08); }
+    .exp-card:hover::before { transform: scaleX(1); }
+    .exp-meta {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .exp-institution {
+      font-size: 0.8rem; color: var(--accent); font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .exp-period {
+      background: var(--green-light); border: 1px solid #b8dac5;
+      border-radius: 50px; padding: 3px 12px;
+      font-size: 0.75rem; color: var(--primary); font-weight: 500;
+    }
+    .exp-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 600; color: var(--primary);
+      margin-bottom: 1.2rem;
+    }
+    .exp-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .exp-list li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 0.87rem; color: var(--text-muted); line-height: 1.6;
+    }
+    .exp-list li::before {
+      content: '→'; color: var(--accent); flex-shrink: 0; font-weight: 600;
+    }
+
+    /* ─── TENTANG SAYA ─── */
+    #tentang {
+      background: var(--primary);
+      color: white;
+    }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .about-text .section-eyebrow { color: var(--accent); }
+    .about-text .section-title { color: white; }
+    .about-text .section-sub { color: rgba(255,255,255,0.7); max-width: 100%; }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px; padding: 1.5rem;
+      text-align: center; transition: background 0.3s;
+    }
+    .stat-card:hover { background: rgba(255,255,255,0.13); }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 700; color: var(--accent);
+      display: block;
+    }
+    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 0.3rem; }
+    .about-visual {
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+    .about-info-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px; padding: 1.5rem 2rem;
+      display: flex; align-items: center; gap: 1.2rem;
+      transition: all 0.3s;
+    }
+    .about-info-card:hover { background: rgba(255,255,255,0.13); transform: translateX(6px); }
+    .about-info-icon {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--accent); display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0; font-size: 1.2rem;
+    }
+    .about-info-content { flex: 1; }
+    .about-info-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-bottom: 0.2rem; }
+    .about-info-value { font-size: 0.95rem; font-weight: 500; color: white; }
+
+    /* ─── ORGANISASI ─── */
+    #organisasi { background: var(--white); }
+    .org-card {
+      background: var(--light-bg); border: 1px solid var(--border);
+      border-radius: 24px; padding: 2.5rem;
+      display: grid; grid-template-columns: auto 1fr;
+      gap: 2rem; align-items: start;
+      max-width: 700px; margin: 3rem auto 0;
+      transition: all 0.3s;
+    }
+    .org-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+    .org-icon {
+      width: 64px; height: 64px; border-radius: 18px;
+      background: var(--primary); display: flex;
+      align-items: center; justify-content: center;
+      font-size: 1.8rem; flex-shrink: 0;
+    }
+    .org-period {
+      display: inline-block;
+      background: rgba(232,160,32,0.15); color: var(--accent2);
+      border-radius: 50px; padding: 4px 14px;
+      font-size: 0.78rem; font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+    .org-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+    .org-role { font-size: 0.9rem; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+    .org-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .org-list li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 0.87rem; color: var(--text-muted); line-height: 1.6;
+    }
+    .org-list li::before { content: '◆'; color: var(--accent); font-size: 0.5rem; margin-top: 0.4em; flex-shrink: 0; }
+
+    /* ─── PENDIDIKAN ─── */
+    #pendidikan { background: var(--light-bg); }
+    .edu-card {
+      background: white; border-radius: 24px; padding: 2.5rem 3rem;
+      border: 1px solid var(--border); max-width: 700px;
+      margin: 3rem auto 0; position: relative; overflow: hidden;
+      transition: all 0.3s;
+    }
+    .edu-card::after {
+      content: 'IPK 3.70';
+      position: absolute; top: 24px; right: 24px;
+      background: var(--accent); color: white;
+      font-size: 0.85rem; font-weight: 700;
+      padding: 6px 16px; border-radius: 50px;
+    }
+    .edu-card:hover { box-shadow: 0 15px 50px rgba(0,0,0,0.08); transform: translateY(-4px); }
+    .edu-year {
+      font-size: 0.8rem; color: var(--accent); font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;
+    }
+    .edu-uni {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--primary); margin-bottom: 0.4rem;
+    }
+    .edu-degree { font-size: 1rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+    .edu-predikat {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green-light); border: 1px solid #b8dac5;
+      color: var(--primary); font-size: 0.8rem; font-weight: 600;
+      padding: 4px 14px; border-radius: 50px; margin-top: 1rem;
+    }
+    .edu-predikat::before { content: '🏆'; font-size: 0.75rem; }
+
+    /* ─── KONTAK ─── */
+    #kontak {
+      background: var(--white);
+      text-align: center;
+    }
+    .kontak-grid {
+      display: flex; justify-content: center; gap: 1.5rem;
+      flex-wrap: wrap; margin-top: 3rem;
+    }
+    .kontak-card {
+      background: var(--light-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 2rem 2.5rem;
+      width: 220px; transition: all 0.3s;
+      text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    }
+    .kontak-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 12px 40px rgba(232,160,32,0.12); }
+    .kontak-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--primary); display: flex;
+      align-items: center; justify-content: center; font-size: 1.3rem;
+    }
+    .kontak-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
+    .kontak-value { font-size: 0.9rem; font-weight: 600; color: var(--primary); word-break: break-all; text-align: center; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--primary); color: rgba(255,255,255,0.6);
+      text-align: center; padding: 2rem;
+      font-size: 0.85rem;
+    }
+    footer span { color: var(--accent); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; text-align: center; padding-top: calc(68px + 40px); }
+      .hero-image-wrap { order: -1; }
+      .hero-img-bg { width: 280px; height: 300px; }
+      .hero-desc { margin: 0 auto 2rem; }
+      .hero-buttons { justify-content: center; }
+      .hero-tags { justify-content: center; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      nav .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <span>E</span>
+    Elvira Roza
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero">Beranda</a></li>
+    <li><a href="#keahlian">Keahlian</a></li>
+    <li><a href="#pengalaman">Pengalaman</a></li>
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#pendidikan">Pendidikan</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('kontak').scrollIntoView({behavior:'smooth'})">Hubungi Saya</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-badge">Terbuka untuk Peluang Karier</div>
+    <p class="hero-greeting">Halo! Saya</p>
+    <h1 class="hero-name"><em>Elvira Roza,</em></h1>
+    <h2 class="hero-title">Sarjana Hukum Pidana Islam</h2>
+    <p class="hero-desc">
+      Lulusan Universitas Islam Negeri Sumatera Utara dengan IPK 3.70 (Cum Laude). Berpengalaman dalam analisis hukum, penyusunan dokumen hukum, serta magang di Pengadilan Negeri dan Kejaksaan Negeri Medan.
+    </p>
+    <div class="hero-buttons">
+      <a href="#pengalaman" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+        Lihat Pengalaman
+      </a>
+      <a href="#kontak" class="btn-secondary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Kontak Saya
+      </a>
+    </div>
+    <div class="hero-tags">
+      <span class="hero-tag">Analisis Hukum</span>
+      <span class="hero-tag">Hukum Pidana</span>
+      <span class="hero-tag">Hukum Perdata</span>
+      <span class="hero-tag">Dokumen Hukum</span>
+      <span class="hero-tag">Microsoft Office</span>
+    </div>
+  </div>
+
+  <div class="hero-image-wrap">
+    <div class="hero-float-badge top-left">
+      <div class="badge-icon">🏛️</div>
+      <div>
+        <div style="font-size:0.7rem;color:#888;font-weight:400">Pengalaman</div>
+        <div>Hukum &amp; Peradilan</div>
+      </div>
+    </div>
+    <div class="hero-img-bg">
+      <img src="/image/Sasav1.png" alt="Foto Elvira Roza" class="hero-photo" />
+    </div>
+    <div class="hero-float-badge bottom-right">
+      <div class="badge-icon">⭐</div>
+      <div>
+        <div style="font-size:0.7rem;color:#888;font-weight:400">IPK</div>
+        <div>3.70 – Cum Laude</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item"><span class="ticker-dot">✦</span> Analisis Hukum</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span> Hukum Pidana Islam</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span> Penyusunan Surat Dakwaan</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span> Administrasi Peradilan</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span> Kepemimpinan</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span> Negosiasi</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span> Kerja Tim</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span> Problem Solving</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="ticker-item"><span class="ticker-dot">✦</span> Analisis Hukum</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span> Hukum Pidana Islam</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span> Penyusunan Surat Dakwaan</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span> Administrasi Peradilan</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span> Kepemimpinan</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span> Negosiasi</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span> Kerja Tim</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span> Problem Solving</span>
+  </div>
+</div>
+
+<!-- KEAHLIAN -->
+<section id="keahlian">
+  <div class="skills-header">
+    <div>
+      <div class="section-eyebrow">Keahlian</div>
+      <h2 class="section-title">Kompetensi yang <em>Saya Miliki</em></h2>
+    </div>
+    <p class="section-sub">Kemampuan analisis mendalam, komunikasi efektif, dan kepemimpinan yang terlatih dalam lingkungan hukum profesional.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">⚖️</div>
+      <h3>Analisis Hukum</h3>
+      <p>Kemampuan mendalam dalam menganalisis perkara hukum pidana dan perdata, menyusun pendapat hukum yang komprehensif.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Hukum Pidana</span>
+        <span class="skill-tag">Hukum Perdata</span>
+      </div>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.1s">
+      <div class="skill-icon">📄</div>
+      <h3>Penyusunan Dokumen Hukum</h3>
+      <p>Terlatih menyusun draf surat dakwaan, tuntutan, pendapat hukum, serta berkas perkara sesuai standar pengadilan.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Surat Dakwaan</span>
+        <span class="skill-tag">Tuntutan</span>
+        <span class="skill-tag">Pendapat Hukum</span>
+      </div>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.2s">
+      <div class="skill-icon">💬</div>
+      <h3>Komunikasi &amp; Negosiasi</h3>
+      <p>Komunikasi yang baik dengan berbagai pihak, termasuk jaksa, hakim, dan pihak eksternal dalam proses peradilan.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Negosiasi</span>
+        <span class="skill-tag">Presentasi</span>
+      </div>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.3s">
+      <div class="skill-icon">👥</div>
+      <h3>Kepemimpinan &amp; Kerja Tim</h3>
+      <p>Berpengalaman sebagai Sekretaris PMII Medan, memimpin rapat dan program kerja organisasi mahasiswa Islam Indonesia.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Kepemimpinan</span>
+        <span class="skill-tag">Kerja Tim</span>
+        <span class="skill-tag">Kaderisasi</span>
+      </div>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.4s">
+      <div class="skill-icon">⏰</div>
+      <h3>Manajemen Waktu</h3>
+      <p>Disiplin mengelola prioritas pekerjaan dan tenggat waktu dalam lingkungan hukum yang dinamis dan penuh tekanan.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Manajemen Waktu</span>
+        <span class="skill-tag">Problem Solving</span>
+      </div>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.5s">
+      <div class="skill-icon">💻</div>
+      <h3>Teknologi &amp; Administrasi</h3>
+      <p>Menguasai Microsoft Office untuk keperluan administrasi, laporan, dan penyusunan dokumen profesional.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Microsoft Office</span>
+        <span class="skill-tag">Word</span>
+        <span class="skill-tag">Excel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PENGALAMAN -->
+<section id="pengalaman">
+  <div class="section-eyebrow">Pengalaman</div>
+  <h2 class="section-title">Riwayat <em>Pengalaman Kerja</em></h2>
+  <div class="exp-grid">
+
+    <div class="exp-card reveal">
+      <div class="exp-meta">
+        <div class="exp-institution">🏛️ Pengadilan Negeri – Medan</div>
+        <span class="exp-period">Feb – Mar 2023</span>
+      </div>
+      <div class="exp-role">Praktik Kerja Lapangan (PKL)</div>
+      <ul class="exp-list">
+        <li>Melakukan pendataan berkas perkara pidana sesuai data yang ada di berita acara.</li>
+        <li>Mengikuti persidangan perkara pidana secara langsung.</li>
+        <li>Membantu proses administrasi pendaftaran perkara di pengadilan.</li>
+        <li>Membantu melakukan pengisian buku register perkara.</li>
+        <li>Berdiskusi dengan petugas terkait dan menyusun laporan berkala untuk tim proyek.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card reveal" style="transition-delay:0.15s">
+      <div class="exp-meta">
+        <div class="exp-institution">⚖️ Kejaksaan Negeri – Medan</div>
+        <span class="exp-period">Feb – Mar 2024</span>
+      </div>
+      <div class="exp-role">Magang</div>
+      <ul class="exp-list">
+        <li>Melakukan dan/atau mengendalikan kegiatan pra-penuntutan, pemeriksaan tambahan, penuntutan, dan pelaksanaan putusan.</li>
+        <li>Menyusun draf surat dakwaan, tuntutan, dan pendapat hukum.</li>
+        <li>Membantu Jaksa dalam menyusun berkas Gelaran Perkara.</li>
+        <li>Berkoordinasi dengan jaksa dan pihak eksternal untuk data yang akurat.</li>
+        <li>Membantu persiapan administrasi persidangan.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- TENTANG SAYA -->
+<section id="tentang">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-eyebrow">Tentang Saya</div>
+      <h2 class="section-title">Siapa <em>Elvira Roza?</em></h2>
+      <p class="section-sub">
+        Sarjana Hukum Pidana Islam dari Universitas Islam Negeri Sumatera Utara. Berpengalaman dalam magang di kantor hukum dan instansi penegakan hukum, dengan kemampuan mendalam pada bidang Hukum Perdata dan Pidana.
+      </p>
+      <p class="section-sub" style="margin-top:1rem;">
+        Memiliki kemampuan analisis yang kuat, teliti, serta berorientasi pada kepatuhan hukum dalam organisasi. Terampil menggunakan Microsoft Office dan aktif dalam organisasi kemahasiswaan.
+      </p>
+      <div class="about-stats">
+        <div class="stat-card reveal">
+          <span class="stat-number">3.70</span>
+          <div class="stat-label">Indeks Prestasi Kumulatif</div>
+        </div>
+        <div class="stat-card reveal" style="transition-delay:0.1s">
+          <span class="stat-number">2+</span>
+          <div class="stat-label">Instansi Hukum Magang</div>
+        </div>
+        <div class="stat-card reveal" style="transition-delay:0.2s">
+          <span class="stat-number">5th</span>
+          <div class="stat-label">Tahun Lulus (2025)</div>
+        </div>
+        <div class="stat-card reveal" style="transition-delay:0.3s">
+          <span class="stat-number">✦</span>
+          <div class="stat-label">Predikat Cum Laude</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-visual reveal">
+      <div class="about-info-card">
+        <div class="about-info-icon">📍</div>
+        <div class="about-info-content">
+          <div class="about-info-label">Lokasi</div>
+          <div class="about-info-value">Bunut Barat – Kota Kisaran Barat, Kab. Asahan</div>
+        </div>
+      </div>
+      <div class="about-info-card">
+        <div class="about-info-icon">📞</div>
+        <div class="about-info-content">
+          <div class="about-info-label">Nomor Telepon</div>
+          <div class="about-info-value">0831-8952-1332</div>
+        </div>
+      </div>
+      <div class="about-info-card">
+        <div class="about-info-icon">✉️</div>
+        <div class="about-info-content">
+          <div class="about-info-label">Email</div>
+          <div class="about-info-value">rozaelvira3@gmail.com</div>
+        </div>
+      </div>
+      <div class="about-info-card">
+        <div class="about-info-icon">🎓</div>
+        <div class="about-info-content">
+          <div class="about-info-label">Institusi</div>
+          <div class="about-info-value">UIN Sumatera Utara – Medan</div>
+        </div>
+      </div>
+      <div class="about-info-card">
+        <div class="about-info-icon">⚖️</div>
+        <div class="about-info-content">
+          <div class="about-info-label">Bidang Studi</div>
+          <div class="about-info-value">Hukum Pidana Islam</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANISASI -->
+<section id="organisasi">
+  <div style="text-align:center">
+    <div class="section-eyebrow" style="justify-content:center">Organisasi</div>
+    <h2 class="section-title">Pengalaman <em>Berorganisasi</em></h2>
+  </div>
+  <div class="org-card reveal">
+    <div class="org-icon">🕌</div>
+    <div>
+      <span class="org-period">2023 – 2024</span>
+      <div class="org-name">Pergerakan Mahasiswa Islam Indonesia (PMII) Medan</div>
+      <div class="org-role">Sekretaris</div>
+      <ul class="org-list">
+        <li>Mengikuti kegiatan organisasi dan program kerja anggota.</li>
+        <li>Berpartisipasi dalam rapat, diskusi, serta program kaderisasi.</li>
+        <li>Memberikan kontribusi dalam kegiatan organisasi.</li>
+        <li>Menumbuhkan sikap persatuan dan kekeluargaan di antara anggota.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PENDIDIKAN -->
+<section id="pendidikan">
+  <div style="text-align:center">
+    <div class="section-eyebrow" style="justify-content:center">Pendidikan</div>
+    <h2 class="section-title">Latar Belakang <em>Pendidikan</em></h2>
+  </div>
+  <div class="edu-card reveal">
+    <div class="edu-year">Juni 2020 – Februari 2025</div>
+    <div class="edu-uni">Universitas Islam Negeri Sumatera Utara</div>
+    <div class="edu-degree">Sarjana Hukum – Program Studi Hukum Pidana Islam</div>
+    <div style="color:var(--text-muted);font-size:0.85rem;margin-top:0.3rem">📍 Medan, Indonesia</div>
+    <div style="display:flex;gap:1rem;margin-top:1.2rem;flex-wrap:wrap">
+      <span class="edu-predikat">Predikat Pujian (Cum Laude)</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;background:#e8f2ec;border:1px solid #b8dac5;color:var(--primary);font-size:0.8rem;font-weight:600;padding:4px 14px;border-radius:50px">📊 IPK: 3.70 / 4.00</span>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak">
+  <div class="section-eyebrow" style="justify-content:center">Kontak</div>
+  <h2 class="section-title" style="text-align:center">Hubungi <em>Saya</em></h2>
+  <p class="section-sub" style="margin:0 auto; text-align:center">Tertarik untuk berkolaborasi atau memiliki pertanyaan? Jangan ragu untuk menghubungi saya melalui saluran berikut.</p>
+  <div class="kontak-grid">
+    <a href="tel:+6283189521332" class="kontak-card reveal">
+      <div class="kontak-icon">📞</div>
+      <div class="kontak-label">Telepon</div>
+      <div class="kontak-value">0831-8952-1332</div>
+    </a>
+    <a href="mailto:rozaelvira3@gmail.com" class="kontak-card reveal" style="transition-delay:0.1s">
+      <div class="kontak-icon">✉️</div>
+      <div class="kontak-label">Email</div>
+      <div class="kontak-value">rozaelvira3@gmail.com</div>
+    </a>
+    <a href="#" class="kontak-card reveal" style="transition-delay:0.2s">
+      <div class="kontak-icon">📍</div>
+      <div class="kontak-label">Lokasi</div>
+      <div class="kontak-value">Kisaran Barat, Kab. Asahan</div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Elvira Roza</span>. Sarjana Hukum Pidana Islam – UIN Sumatera Utara.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let curr = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) curr = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + curr ? 'var(--primary)' : '';
+      a.style.fontWeight = a.getAttribute('href') === '#' + curr ? '600' : '';
+    });
+  });
+</script>
+</body>
+</html>
